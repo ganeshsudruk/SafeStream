@@ -16,12 +16,12 @@ const DEMO_USERS = [
 const seed = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
-    console.log('✅ Connected to MongoDB');
+    console.log('Connected to MongoDB');
 
     for (const u of DEMO_USERS) {
       const existing = await User.findOne({ email: u.email });
       if (existing) {
-        console.log(`⚠️  Skipping ${u.email} — already exists`);
+        console.log(`Skipping ${u.email} — already exists`);
         continue;
       }
       // For admin we bypass the schema restriction
@@ -38,10 +38,10 @@ const seed = async () => {
       } else {
         await user.save();
       }
-      console.log(`✅ Created ${u.role}: ${u.email}`);
+      console.log(`Created ${u.role}: ${u.email}`);
     }
 
-    console.log('\n🎉 Seeding complete!');
+    console.log('\nSeeding complete!');
     console.log('   admin@safestream.com  / password123');
     console.log('   editor@safestream.com / password123');
     console.log('   viewer@safestream.com / password123\n');

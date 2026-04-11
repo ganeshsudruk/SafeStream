@@ -32,7 +32,7 @@ const Register = () => {
     setLoading(true);
     try {
       await register({ name: form.name, email: form.email, password: form.password, role: form.role, organisation: form.organisation || 'default' });
-      toast.success('Account created! Welcome to SafeStream 🚀');
+      toast.success('Account created! Welcome to SafeStream');
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed.');

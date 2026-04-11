@@ -72,26 +72,14 @@ router.post(
 router.get('/', async (req, res) => {
     try {
         const { status, classification, category, search, page = 1, limit = 12, sort = '-createdAt' } = req.query;
-
         const filter = {};
 
         // Multi-tenant isolation: non-admins see only their own org's videos
-        if (req.user.role === 'admin') {
-            // Admin sees all videos, optionally filtered by org
-        } else if (req.user.role === 'viewer') {
-            filter.$or = [
-                { uploadedBy: req.user._id },
-                { allowedViewers: req.user._id },
-                { isPublic: true },
-            ];
-        } else {
-            // Editor sees only their own videos
-            filter.uploadedBy = req.user._id;
+        if (req.user.role !== 'admin') {
+            filter.organisation = req.user.organisation;
         }
 
-        if (status) filter.status = status;
-        if (classification) filter['sensitivityResult.classification'] = classification;
-        if (category) filter.category = category;
+        // Search logic
         if (search) {
             filter.$or = [
                 { title: { $regex: search, $options: 'i' } },
@@ -99,6 +87,11 @@ router.get('/', async (req, res) => {
                 { tags: { $regex: search, $options: 'i' } },
             ];
         }
+
+        // Other filters
+        if (status) filter.status = status;
+        if (classification) filter['sensitivityResult.classification'] = classification;
+        if (category) filter.category = category;
 
         const skip = (parseInt(page) - 1) * parseInt(limit);
         const [videos, total] = await Promise.all([
@@ -132,12 +125,12 @@ router.get('/:id', async (req, res) => {
         const video = await Video.findById(req.params.id).populate('uploadedBy', 'name email');
         if (!video) return res.status(404).json({ success: false, message: 'Video not found.' });
 
-        // Access check
-        const isOwner = video.uploadedBy._id.toString() === req.user._id.toString();
+        // Access check: Admin or same organisation
         const isAdmin = req.user.role === 'admin';
-        const isAllowedViewer = video.allowedViewers.includes(req.user._id);
+        const isSameOrg = video.organisation === req.user.organisation;
+        const isPublic = video.isPublic;
 
-        if (!isOwner && !isAdmin && !isAllowedViewer && !video.isPublic) {
+        if (!isAdmin && !isSameOrg && !isPublic) {
             return res.status(403).json({ success: false, message: 'Access denied.' });
         }
 
@@ -163,11 +156,12 @@ router.get('/:id/stream', async (req, res) => {
         }
 
         // Access check
-        const isOwner = video.uploadedBy.toString() === req.user._id.toString();
+        // Access check: Admin or same organisation
         const isAdmin = req.user.role === 'admin';
-        const isAllowedViewer = video.allowedViewers.map(String).includes(req.user._id.toString());
+        const isSameOrg = video.organisation === req.user.organisation;
+        const isPublic = video.isPublic;
 
-        if (!isOwner && !isAdmin && !isAllowedViewer && !video.isPublic) {
+        if (!isAdmin && !isSameOrg && !isPublic) {
             return res.status(403).json({ success: false, message: 'Access denied.' });
         }
 

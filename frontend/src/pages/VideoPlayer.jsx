@@ -164,7 +164,7 @@ const VideoPlayer = () => {
             {video?.sensitivityResult?.classification && video.sensitivityResult.classification !== 'pending' && (
               <div className={`alert ${video.sensitivityResult.classification === 'flagged' ? 'alert-error' : 'alert-success'}`} style={{ marginTop: 16 }}>
                 <div>
-                  <strong>{video.sensitivityResult.classification === 'flagged' ? '⚠ Flagged Content' : '✓ Safe Content'}</strong>
+                  <strong>{video.sensitivityResult.classification === 'flagged' ? 'Flagged Content' : 'Safe Content'}</strong>
                   {video.sensitivityResult.score !== null && (
                     <div style={{ fontSize: 12, marginTop: 4 }}>
                       Sensitivity score: {(video.sensitivityResult.score * 100).toFixed(1)}%

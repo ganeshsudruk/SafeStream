@@ -147,11 +147,11 @@ export const analyseVideo = async (videoId, userId, io) => {
       });
     }
 
-    console.log(`✅ Analysis complete for video ${videoId}: ${classification}`);
+    console.log(`Analysis complete for video ${videoId}: ${classification}`);
     return { classification, score: mlScore, reasons };
 
   } catch (error) {
-    console.error(`❌ Analysis failed for video ${videoId}:`, error.message);
+    console.error(`Analysis failed for video ${videoId}:`, error.message);
 
     await Video.findByIdAndUpdate(videoId, {
       status: 'failed',

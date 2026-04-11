@@ -26,7 +26,7 @@ const Login = () => {
     setLoading(true);
     try {
       await login(form.email, form.password);
-      toast.success('Welcome back! 👋');
+      toast.success('Welcome back!');
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed. Please try again.');

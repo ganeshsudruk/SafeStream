@@ -60,8 +60,8 @@ const Dashboard = () => {
 
   const getClassBadge = (v) => {
     const cls = v.sensitivityResult?.classification;
-    if (cls === 'safe') return <span className="badge badge-safe">✓ Safe</span>;
-    if (cls === 'flagged') return <span className="badge badge-flagged">⚠ Flagged</span>;
+    if (cls === 'safe') return <span className="badge badge-safe">Safe</span>;
+    if (cls === 'flagged') return <span className="badge badge-flagged">Flagged</span>;
     if (v.status === 'processing' || v.status === 'queued') return <span className="badge badge-processing pulse">Processing</span>;
     return <span className="badge badge-pending">Pending</span>;
   };
@@ -74,7 +74,7 @@ const Dashboard = () => {
           <div>
             <h1 className="page-title">
               Good {new Date().getHours() < 12 ? 'morning' : 'afternoon'},{' '}
-              <span style={{ color: 'var(--accent-primary)' }}>{user?.name?.split(' ')[0]}</span> 👋
+              <span style={{ color: 'var(--accent-primary)' }}>{user?.name?.split(' ')[0]}</span>
             </h1>
             <p className="page-subtitle">Here's what's happening with your videos today.</p>
           </div>
@@ -131,7 +131,7 @@ const Dashboard = () => {
           </div>
         ) : recentVideos.length === 0 ? (
           <div className="empty-state">
-            <div className="empty-state-icon">🎬</div>
+            <div className="empty-state-icon">Video</div>
             <h3>No videos yet</h3>
             <p>Upload your first video to get started</p>
             {isEditor && (

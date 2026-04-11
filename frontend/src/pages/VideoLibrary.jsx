@@ -155,7 +155,7 @@ const VideoLibrary = () => {
           <div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}><div className="spinner" /></div>
         ) : videos.length === 0 ? (
           <div className="empty-state">
-            <div className="empty-state-icon">🎬</div>
+            <div className="empty-state-icon">Video</div>
             <h3>No videos found</h3>
             <p>Try adjusting your filters or upload a new video</p>
           </div>
