@@ -114,5 +114,4 @@ process.on('SIGTERM', () => {
 });
 
 export { app, server, io };
-});
 
